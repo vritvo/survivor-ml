@@ -411,7 +411,7 @@ def add_jury_features(skel: pd.DataFrame, data: dict[str, pd.DataFrame]) -> pd.D
         .rename(columns={"episode": "elim_episode"})
         .drop_duplicates(["season", "castaway_id"])
     )
-    jury_members = cast.loc[cast["jury"], ["season", "castaway_id"]]
+    jury_members = cast.loc[cast["jury"] == 1, ["season", "castaway_id"]]
     jury_elim = jury_members.merge(elim_ep, on=["season", "castaway_id"], how="inner")
 
     co_vote = np.zeros(len(df), dtype=float)
